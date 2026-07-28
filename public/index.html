@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Grade Viva — planejamento e otimização editável de grades escolares.">
+  <title>Grade Viva</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <section class="auth-brand">
+      <div class="brand-mark large">GV</div>
+      <p class="eyebrow light">Planejamento escolar</p>
+      <h1>Uma grade que acompanha a realidade.</h1>
+      <p>Organize professores, turmas, salas e recursos sem abrir mão das decisões humanas.</p>
+      <div class="auth-features">
+        <span>✓ Ambiente vazio por padrão</span>
+        <span>✓ Perfis e permissões reais</span>
+        <span>✓ Cenários editáveis</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <form id="setup-form" class="auth-card hidden">
+        <span class="soft-badge">Primeiro acesso</span>
+        <h2>Configure sua escola</h2>
+        <p class="muted">O primeiro usuário será o administrador do ambiente.</p>
+        <label>Nome da escola<input name="organizationName" required maxlength="120" autocomplete="organization"></label>
+        <label>Nome do administrador<input name="adminName" required maxlength="100" autocomplete="name"></label>
+        <label>E-mail<input name="email" required type="email" maxlength="160" autocomplete="email"></label>
+        <label>Senha<input name="password" required type="password" minlength="8" autocomplete="new-password"></label>
+        <small>Use ao menos 8 caracteres, maiúscula, minúscula e número.</small>
+        <button class="button primary wide" type="submit">Criar ambiente seguro</button>
+        <p id="setup-error" class="form-error hidden"></p>
+      </form>
+
+      <form id="login-form" class="auth-card hidden">
+        <span class="soft-badge">Acesso seguro</span>
+        <h2>Entrar no Grade Viva</h2>
+        <p class="muted">Use o acesso criado pelo administrador.</p>
+        <label>E-mail<input name="email" required type="email" autocomplete="email"></label>
+        <label>Senha<input name="password" required type="password" autocomplete="current-password"></label>
+        <button class="button primary wide" type="submit">Entrar</button>
+        <p id="login-error" class="form-error hidden"></p>
+      </form>
+    </section>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GV</div>
+        <div><strong>Grade Viva</strong><span id="sidebar-school">Sua escola em movimento</span></div>
+      </div>
+      <nav id="main-nav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="publish-status">
+          <span id="status-dot" class="status-dot"></span>
+          <div><strong id="sidebar-status">Ambiente vazio</strong><span id="sidebar-updated">Cadastre a estrutura da escola</span></div>
+        </div>
+        <button id="logout-button" class="link-button">Sair com segurança</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Planejamento escolar</p>
+          <h1 id="page-title">Visão geral</h1>
+          <p id="page-subtitle" class="muted"></p>
+        </div>
+        <div class="topbar-actions">
+          <button id="onboarding-button" class="button secondary">Como começar</button>
+          <div class="user-chip"><span id="user-avatar">U</span><div><strong id="user-name">Usuário</strong><small id="user-role">Perfil</small></div></div>
+        </div>
+      </header>
+      <section id="page-content" class="page-content"></section>
+    </main>
+  </div>
+
+  <dialog id="app-dialog" class="dialog">
+    <form id="dialog-form" method="dialog" class="dialog-form">
+      <div class="dialog-header">
+        <div><span id="dialog-kicker" class="section-kicker">Cadastro</span><h2 id="dialog-title">Registro</h2></div>
+        <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+      </div>
+      <div id="dialog-body"></div>
+      <div class="dialog-actions">
+        <button value="cancel" class="button secondary">Cancelar</button>
+        <button id="dialog-submit" type="submit" class="button primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="onboarding-dialog" class="dialog onboarding-dialog">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-header">
+        <div><span class="section-kicker">Primeiros passos</span><h2 id="onboarding-title">Bem-vindo ao Grade Viva</h2></div>
+        <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+      </div>
+      <div id="onboarding-body"></div>
+      <div class="dialog-actions split-actions">
+        <button id="onboarding-previous" type="button" class="button secondary">Voltar</button>
+        <div class="button-row">
+          <button value="cancel" class="button secondary">Continuar depois</button>
+          <button id="onboarding-next" type="button" class="button primary">Próximo</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

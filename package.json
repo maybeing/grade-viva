@@ -1,0 +1,16 @@
+{
+  "name": "grade-viva-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MVP full stack do Grade Viva com API, SQLite, JWT, perfis e permissões.",
+  "scripts": {
+    "start": "node --no-warnings scripts/launcher.cjs",
+    "dev": "node --watch --no-warnings src/server.js",
+    "test": "node --no-warnings --test tests/*.test.js",
+    "start:server": "node --no-warnings src/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

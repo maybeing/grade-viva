@@ -1,0 +1,19 @@
+services:
+  grade-viva:
+    build: .
+    ports:
+      - "3333:3333"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3333
+      DATABASE_PATH: ./data/grade-viva.sqlite
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env}
+      ACCESS_TOKEN_MINUTES: 15
+      REFRESH_TOKEN_DAYS: 7
+      COOKIE_SECURE: "false"
+    volumes:
+      - grade_viva_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  grade_viva_data:
